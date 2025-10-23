@@ -1,0 +1,188 @@
+header {
+  height: 100vh;
+  padding-top: 80px;
+  overflow: hidden;
+}
+
+.home_container {
+  text-align: center;
+  height: 100%;
+  position: relative;
+}
+
+.cta {
+  margin-top: 2rem;
+  display: flex;
+  gap: 1.2rem;
+  justify-content: center;
+  transform: translate(30%, 0);
+}
+
+/* Social icons */
+.home_social {
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  font-size: 35px;
+  gap: 0.8rem;
+  position: absolute;
+  left: 0;
+  bottom: 1rem;
+}
+
+.home_social::after {
+  content: "";
+  width: 1px;
+  height: 2rem;
+  background: var(--color-primary);
+}
+
+/* Image container - already circular */
+.me {
+  background: linear-gradient(var(--color-primary), transparent);
+  width: 352px;
+  height: 352px; /* changed from 560px to make it perfectly circular */
+  position: absolute;
+  left: calc(50% - 176px); /* centered */
+  top: 120px;
+  border-radius: 50%;
+  overflow: hidden;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  transform: translate(0%, 50%);
+}
+
+/* Image styles */
+.me > img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover; /* ensures the image fills the circle */
+  border-radius: 50%; /* makes the image circular */
+  animation: float 4s ease-in-out infinite, fadeIn 1.5s ease-in-out forwards;
+  opacity: 0;
+}
+
+
+/* Floating animation */
+@keyframes float {
+  0% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-10px);
+  }
+  100% {
+    transform: translateY(0);
+  }
+}
+
+/* Fade-in animation */
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* Side text left */
+.side {
+  position: absolute;
+  top: 50%;
+  right: calc(50% + 190px);
+  transform: translateY(-50%);
+  max-width: 320px;
+  text-align: right;
+  color: var(--color-primary);
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+
+.side h2 {
+  font-size: 1.8rem;
+  margin-bottom: 1rem;
+  font-weight: 600;
+}
+
+.side p {
+  font-size: 1rem;
+  line-height: 1.4;
+  color: var(--color-light);
+}
+
+/* Side text right */
+.side_text {
+  position: absolute;
+  top: 70%;
+  left: calc(50% + 190px);
+  transform: translateY(-50%);
+  max-width: 320px;
+  text-align: left;
+  opacity: 0;
+  animation: fadeSlideIn 1s forwards 1.2s;
+  color: var(--color-primary);
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+
+.side_text h2 {
+  font-size: 1.8rem;
+  margin-bottom: 1rem;
+  font-weight: 600;
+}
+
+.side_text p {
+  font-size: 1rem;
+  line-height: 1.4;
+  color: var(--color-light);
+}
+
+/* Side text animation */
+@keyframes fadeSlideIn {
+  from {
+    opacity: 0;
+    transform: translateY(-50%) translateX(40px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(-50%) translateX(0);
+  }
+}
+
+/* Scroll down */
+.scroll_down {
+  position: absolute;
+  right: -2.3rem;
+  bottom: 5rem;
+  transform: rotate(90deg);
+  font-weight: 300;
+  font-size: 0.9rem;
+}
+
+/* Media queries */
+@media screen and (max-width: 1024px) {
+  header {
+    height: 60vh;
+  }
+
+  .side_text {
+    display: none;
+  }
+}
+
+@media screen and (max-width: 600px) {
+  header {
+    height: 100vh;
+  }
+
+  .home_social,
+  .scroll_down {
+    display: none;
+  }
+
+  .me > img {
+    margin-top: 2.5rem;
+  }
+}
